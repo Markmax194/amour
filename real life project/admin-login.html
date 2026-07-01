@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XKAPE — Admin Login</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/auth-page.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="auth-body admin-auth-body">
+
+  <!-- BACK LINK -->
+  <a href="index.html" class="auth-back"><i class="fa-solid fa-arrow-left"></i> Back to site</a>
+
+  <div class="admin-login-wrapper">
+
+    <!-- BRAND MARK -->
+    <div class="admin-login-brand">
+      <div class="admin-shield"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="auth-logo"><span class="logo-x">X</span><span class="logo-kape">KAPE</span></div>
+      <span class="admin-badge-label">Admin Portal</span>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="admin-login-card">
+
+      <div class="form-header centered">
+        <h3>Admin Sign In</h3>
+        <p>Restricted access — authorised personnel only</p>
+      </div>
+
+      <div class="form-group">
+        <label>Admin Email</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user-shield"></i>
+          <input type="email" id="adminEmail" placeholder="admin@xkape.ug"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="adminPassword" placeholder="Admin password"/>
+          <button class="toggle-pw" type="button" onclick="togglePw('adminPassword', this)">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Access Code</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="adminCode" placeholder="6-digit access code" maxlength="6"/>
+        </div>
+        <p class="field-hint">Contact the system administrator if you have lost your access code.</p>
+      </div>
+
+      <button class="auth-submit admin-submit" onclick="handleAdminLogin()">
+        <span>Enter Dashboard</span>
+        <i class="fa-solid fa-gauge-high"></i>
+      </button>
+
+      <!-- Error banner -->
+      <div class="auth-error hidden" id="adminError">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="adminErrorMsg">Invalid credentials. Please try again.</span>
+      </div>
+
+      <p class="admin-hint centered">Not an admin? <a href="auth.html">User Login →</a></p>
+
+    </div>
+
+    <!-- Security notice -->
+    <p class="security-notice">
+      <i class="fa-solid fa-circle-info"></i>
+      All admin activity is logged and monitored.
+    </p>
+
+  </div>
+
+  <script src="js/auth-page.js"></script>
+</body>
+</html>

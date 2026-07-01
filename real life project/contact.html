@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XKAPE — Contact Us</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/nav.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-logo">XK<span>APE</span></div>
+    <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-x">X</span><span class="logo-kape">KAPE</span></div>
+    <p class="sidebar-tagline">Escape the Ordinary</p>
+    <hr class="sidebar-divider"/>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+      <li><a href="shop.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Shop</span></a></li>
+      <li><a href="services.html" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Services</span></a></li>
+      <li><a href="about.html" class="nav-item"><i class="fa-solid fa-star"></i><span>About</span></a></li>
+      <li><a href="contact.html" class="nav-item active"><i class="fa-solid fa-envelope"></i><span>Contact Us</span></a></li>
+    </ul>
+    <div class="sidebar-spacer"></div>
+    <hr class="sidebar-divider"/>
+    <div class="sidebar-auth">
+      <div class="account-badge" id="accountBadge">
+        <i class="fa-solid fa-user" id="badgeIcon"></i>
+        <span id="accountTypeLabel">User</span>
+      </div>
+
+      <button class="auth-btn" id="authBtn" id="authBtn">
+        <i class="fa-solid fa-right-to-bracket" id="authIcon"></i>
+        <span id="authLabel">Login</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <p class="hero-sub">Get In Touch</p>
+        <h1 class="page-title">CONTACT <span>US</span></h1>
+        <p class="page-desc">Questions, custom orders, bulk requests — we're always here.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT LAYOUT -->
+    <section class="section">
+      <div class="contact-layout">
+
+        <!-- FORM -->
+        <div class="contact-form-wrap">
+          <h2 class="section-title">Send Us a Message</h2>
+          <p class="section-sub">We reply within 24 hours on business days.</p>
+
+          <div class="contact-form" id="contactForm">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="Jordan"/>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Okello"/>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="jordan@email.com"/>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp (optional)</label>
+              <input type="tel" id="phone" placeholder="+256 700 000 000"/>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject">
+                <option value="">Select a topic…</option>
+                <option value="custom">Custom Order</option>
+                <option value="bulk">Bulk / Team Order</option>
+                <option value="order">Order Enquiry</option>
+                <option value="return">Return / Exchange</option>
+                <option value="clean">Sneaker Cleaning</option>
+                <option value="membership">XKAPE Membership</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell us what you need…"></textarea>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">
+              <span id="submitLabel">Send Message</span>
+              <i class="fa-solid fa-paper-plane" id="submitIcon"></i>
+            </button>
+
+            <!-- Success message -->
+            <div class="form-success" id="formSuccess" style="display:none;">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <strong>Message sent!</strong>
+                <p>We'll get back to you within 24 hours.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- INFO PANEL -->
+        <div class="contact-info">
+
+          <h2 class="section-title">Find Us</h2>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h5>Store Location</h5>
+                <p>Ntinda Shopping Centre<br/>Kampala, Uganda</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <h5>WhatsApp</h5>
+                <p>+256 700 XKAPE<br/>Mon–Sat, 9am – 7pm</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h5>Email</h5>
+                <p>hello@xkape.ug<br/>We reply within 24hrs</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h5>Opening Hours</h5>
+                <p>Mon–Fri: 9am – 7pm<br/>Sat: 10am – 5pm</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div class="contact-social">
+            <h5>Follow XKAPE</h5>
+            <div class="social-links">
+              <a href="#"><i class="fa-brands fa-instagram"></i> @xkape.ug</a>
+              <a href="#"><i class="fa-brands fa-tiktok"></i> @xkape</a>
+              <a href="#"><i class="fa-brands fa-x-twitter"></i> @xkapeug</a>
+            </div>
+          </div>
+
+          <!-- Payment methods -->
+          <div class="payment-info">
+            <h5>We Accept</h5>
+            <div class="payment-badges">
+              <span><i class="fa-solid fa-mobile-screen"></i> MTN MoMo</span>
+              <span><i class="fa-solid fa-mobile-screen"></i> Airtel Money</span>
+              <span><i class="fa-solid fa-money-bill"></i> Cash</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">XK<span>APE</span></div>
+          <p>Kampala, Uganda — 2024<br/>Escape the Ordinary.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Collections</h5>
+          <ul>
+            <li><a href="shop.html">Rush Air</a></li>
+            <li><a href="shop.html">Rush Force</a></li>
+            <li><a href="shop.html">Rush Raw</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h5>Stay in the Loop</h5>
+          <p>Get early access to drops and exclusive deals.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com"/>
+            <button>Go</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 XKAPE. All rights reserved.</span>
+        <span>Designed by Amour</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

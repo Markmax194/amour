@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XKAPE — Shop</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/nav.css"/>
+  <link rel="stylesheet" href="css/shop.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- MOBILE TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-logo">XK<span>APE</span></div>
+    <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-x">X</span><span class="logo-kape">KAPE</span></div>
+    <p class="sidebar-tagline">Escape the Ordinary</p>
+    <hr class="sidebar-divider"/>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+      <li><a href="shop.html" class="nav-item active"><i class="fa-solid fa-bag-shopping"></i><span>Shop</span></a></li>
+      <li><a href="services.html" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Services</span></a></li>
+      <li><a href="about.html" class="nav-item"><i class="fa-solid fa-star"></i><span>About</span></a></li>
+      <li><a href="contact.html" class="nav-item"><i class="fa-solid fa-envelope"></i><span>Contact Us</span></a></li>
+    </ul>
+    <div class="sidebar-spacer"></div>
+    <hr class="sidebar-divider"/>
+    <div class="sidebar-auth">
+      <div class="account-badge" id="accountBadge">
+        <i class="fa-solid fa-user" id="badgeIcon"></i>
+        <span id="accountTypeLabel">User</span>
+      </div>
+
+      <button class="auth-btn" id="authBtn" id="authBtn">
+        <i class="fa-solid fa-right-to-bracket" id="authIcon"></i>
+        <span id="authLabel">Login</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <p class="hero-sub">Our Collection</p>
+        <h1 class="page-title">THE <span>SHOP</span></h1>
+        <p class="page-desc">Three lines. One mission — make every step count.</p>
+      </div>
+    </section>
+
+    <!-- SEARCH + RESULTS -->
+    <section class="shop-section">
+
+      <div class="shop-toolbar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search sneakers, lines, styles…"/>
+          <button class="clear-btn" id="clearBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="results-count"><span id="countNum">9</span> products</p>
+      </div>
+
+      <div class="shop-grid" id="shopGrid">
+
+        <!-- Rush Air -->
+        <div class="shop-card" data-name="Rush Air Lite" data-line="rush air" data-desc="everyday lightweight street">
+          <div class="shop-card-img cyan">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <span class="card-tag">Bestseller</span>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Air</span>
+            <h3>Rush Air Lite</h3>
+            <p>Cloud-soft sole, street-ready upper. Perfect for all-day wear.</p>
+            <div class="card-footer">
+              <span class="price">UGX 185,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-card" data-name="Rush Air Pro" data-line="rush air" data-desc="pro performance breathable">
+          <div class="shop-card-img cyan">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Air</span>
+            <h3>Rush Air Pro</h3>
+            <p>Enhanced arch support with mesh ventilation panels.</p>
+            <div class="card-footer">
+              <span class="price">UGX 210,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-card" data-name="Rush Air Slide" data-line="rush air" data-desc="slide sandal casual air">
+          <div class="shop-card-img cyan">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Air</span>
+            <h3>Rush Air Slide</h3>
+            <p>The slip-on edition. Bold logo strap, ultra-light build.</p>
+            <div class="card-footer">
+              <span class="price">UGX 95,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rush Force -->
+        <div class="shop-card" data-name="Rush Force Court" data-line="rush force" data-desc="basketball court high-top">
+          <div class="shop-card-img dark">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <span class="card-tag new">New</span>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Force</span>
+            <h3>Rush Force Court</h3>
+            <p>High-top ankle support for the court and the block.</p>
+            <div class="card-footer">
+              <span class="price">UGX 240,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-card" data-name="Rush Force Low" data-line="rush force" data-desc="basketball low-top sport">
+          <div class="shop-card-img dark">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Force</span>
+            <h3>Rush Force Low</h3>
+            <p>Low-cut basketball silhouette with reinforced toe cap.</p>
+            <div class="card-footer">
+              <span class="price">UGX 220,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-card" data-name="Rush Force Elite" data-line="rush force" data-desc="elite sport performance cushion">
+          <div class="shop-card-img dark">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <span class="card-tag new">New</span>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Force</span>
+            <h3>Rush Force Elite</h3>
+            <p>Maximum cushion tech for explosive performance.</p>
+            <div class="card-footer">
+              <span class="price">UGX 275,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rush Raw -->
+        <div class="shop-card" data-name="Rush Raw OG" data-line="rush raw" data-desc="canvas street raw original minimal">
+          <div class="shop-card-img raw">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Raw</span>
+            <h3>Rush Raw OG</h3>
+            <p>Original canvas street edition. Minimal, bold, unapologetic.</p>
+            <div class="card-footer">
+              <span class="price">UGX 160,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-card" data-name="Rush Raw Wax" data-line="rush raw" data-desc="wax coated canvas waterproof street">
+          <div class="shop-card-img raw">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Raw</span>
+            <h3>Rush Raw Wax</h3>
+            <p>Wax-coated canvas. Water-resistant street durability.</p>
+            <div class="card-footer">
+              <span class="price">UGX 175,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-card" data-name="Rush Raw Boot" data-line="rush raw" data-desc="boot ankle raw canvas rugged">
+          <div class="shop-card-img raw">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <div class="shop-card-body">
+            <span class="line-label">Rush Raw</span>
+            <h3>Rush Raw Boot</h3>
+            <p>Ankle-height raw canvas boot. Rugged meets refined.</p>
+            <div class="card-footer">
+              <span class="price">UGX 195,000</span>
+              <button class="btn-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>No products match "<span id="emptyQuery"></span>"</p>
+        <button onclick="document.getElementById('searchInput').value=''; filterProducts();">Clear search</button>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">XK<span>APE</span></div>
+          <p>Kampala, Uganda — 2024<br/>Escape the Ordinary.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Collections</h5>
+          <ul>
+            <li><a href="shop.html">Rush Air</a></li>
+            <li><a href="shop.html">Rush Force</a></li>
+            <li><a href="shop.html">Rush Raw</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h5>Stay in the Loop</h5>
+          <p>Get early access to drops and exclusive deals.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com"/>
+            <button>Go</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 XKAPE. All rights reserved.</span>
+        <span>Designed by Amour</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

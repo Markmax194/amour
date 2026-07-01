@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XKAPE — Cart</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/nav.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <link rel="stylesheet" href="css/cart.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-logo">XK<span>APE</span></div>
+    <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-x">X</span><span class="logo-kape">KAPE</span></div>
+    <p class="sidebar-tagline">Escape the Ordinary</p>
+    <hr class="sidebar-divider"/>
+    <ul class="nav-links">
+      <li><a href="index.html"    class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+      <li><a href="shop.html"     class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Shop</span></a></li>
+      <li><a href="services.html" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Services</span></a></li>
+      <li><a href="about.html"    class="nav-item"><i class="fa-solid fa-star"></i><span>About</span></a></li>
+      <li><a href="contact.html"  class="nav-item"><i class="fa-solid fa-envelope"></i><span>Contact Us</span></a></li>
+      <li>
+        <a href="cart.html" class="nav-item active">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Cart</span>
+          <span class="nav-cart-count" id="sidebarCartCount"></span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-spacer"></div>
+    <hr class="sidebar-divider"/>
+    <div class="sidebar-auth">
+      <div class="account-badge" id="accountBadge">
+        <i class="fa-solid fa-user" id="badgeIcon"></i>
+        <span id="accountTypeLabel">User</span>
+      </div>
+      <button class="auth-btn" id="authBtn">
+        <i class="fa-solid fa-right-to-bracket" id="authIcon"></i>
+        <span id="authLabel">Login</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main-content">
+
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <p class="hero-sub">Your Selection</p>
+        <h1 class="page-title">YOUR <span>CART</span></h1>
+        <p class="page-desc">Review your items and place your order.</p>
+      </div>
+    </section>
+
+    <section class="section cart-section">
+
+      <!-- EMPTY STATE -->
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h3>Your cart is empty</h3>
+        <p>You haven't added anything yet. Head to the shop to find your next pair.</p>
+        <a href="shop.html" class="btn-primary">Browse Shop</a>
+      </div>
+
+      <!-- CART LAYOUT -->
+      <div class="cart-layout" id="cartLayout" style="display:none;">
+
+        <div class="cart-items">
+          <div class="cart-items-header">
+            <h3>Items (<span id="cartItemCount">0</span>)</h3>
+            <button class="clear-cart-btn" id="clearCartBtn">
+              <i class="fa-solid fa-trash"></i> Clear all
+            </button>
+          </div>
+          <div class="cart-list" id="cartList"></div>
+        </div>
+
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-rows">
+            <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">UGX 0</span></div>
+            <div class="summary-row"><span>Delivery</span><span id="summaryDelivery">UGX 5,000</span></div>
+            <div class="summary-row discount-row" id="discountRow" style="display:none;">
+              <span>Discount</span><span id="summaryDiscount" class="discount-val">— UGX 0</span>
+            </div>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <strong id="summaryTotal">UGX 5,000</strong>
+          </div>
+
+          <!-- Promo -->
+          <div class="promo-wrap">
+            <input type="text" id="promoInput" placeholder="Promo code"/>
+            <button onclick="applyPromo()">Apply</button>
+          </div>
+          <p class="promo-hint" id="promoHint"></p>
+
+          <!-- Payment -->
+          <div class="payment-method">
+            <h5>Payment Method</h5>
+            <div class="payment-options">
+              <label class="pay-option">
+                <input type="radio" name="payment" value="mtn" checked/>
+                <span><i class="fa-solid fa-mobile-screen"></i> MTN MoMo</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="airtel"/>
+                <span><i class="fa-solid fa-mobile-screen"></i> Airtel Money</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="cash"/>
+                <span><i class="fa-solid fa-money-bill"></i> Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="checkout-btn" onclick="handleCheckout()">
+            <i class="fa-solid fa-lock"></i> Place Order
+          </button>
+          <a href="shop.html" class="continue-shopping">
+            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ORDER SUCCESS OVERLAY -->
+    <div class="order-success-overlay" id="orderSuccessOverlay" style="display:none;">
+      <div class="order-success-card">
+        <div class="order-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2>Order Placed!</h2>
+        <p>Thanks for your order. We'll reach out via WhatsApp or phone to confirm delivery details.</p>
+        <div class="order-ref">Order Ref: <strong id="orderRef"></strong></div>
+        <div class="order-success-actions">
+          <a href="shop.html" class="btn-primary">Continue Shopping</a>
+          <a href="index.html" class="btn-ghost-order">Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">XK<span>APE</span></div>
+          <p>Kampala, Uganda — 2024<br/>Escape the Ordinary.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">New Arrivals</a></li>
+            <li><a href="services.html">Custom Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h5>Stay in the Loop</h5>
+          <p>Get early access to drops and exclusive deals.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com"/>
+            <button>Go</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 XKAPE. All rights reserved.</span>
+        <span>Designed by Amour</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

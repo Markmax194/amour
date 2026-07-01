@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XKAPE — Shop</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/nav.css"/>
+  <link rel="stylesheet" href="css/shop.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- MOBILE TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-logo">XK<span>APE</span></div>
+    <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-x">X</span><span class="logo-kape">KAPE</span></div>
+    <p class="sidebar-tagline">Escape the Ordinary</p>
+    <hr class="sidebar-divider"/>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+      <li><a href="shop.html" class="nav-item active"><i class="fa-solid fa-bag-shopping"></i><span>Shop</span></a></li>
+      <li><a href="services.html" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Services</span></a></li>
+      <li><a href="about.html" class="nav-item"><i class="fa-solid fa-star"></i><span>About</span></a></li>
+      <li><a href="contact.html" class="nav-item"><i class="fa-solid fa-envelope"></i><span>Contact Us</span></a></li>
+    </ul>
+    <div class="sidebar-spacer"></div>
+    <hr class="sidebar-divider"/>
+    <div class="sidebar-auth">
+      <div class="account-badge" id="accountBadge">
+        <i class="fa-solid fa-user" id="badgeIcon"></i>
+        <span id="accountTypeLabel">User</span>
+      </div>
+
+      <button class="auth-btn" id="authBtn" id="authBtn">
+        <i class="fa-solid fa-right-to-bracket" id="authIcon"></i>
+        <span id="authLabel">Login</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <p class="hero-sub">Our Collection</p>
+        <h1 class="page-title">THE <span>SHOP</span></h1>
+        <p class="page-desc">Three lines. One mission — make every step count.</p>
+      </div>
+    </section>
+
+    <!-- SEARCH + RESULTS -->
+    <section class="shop-section">
+
+      <div class="shop-toolbar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search sneakers, lines, styles…"/>
+          <button class="clear-btn" id="clearBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="results-count"><span id="countNum">9</span> products</p>
+      </div>
+
+      <div class="shop-grid" id="shopGrid">
+        <!-- Products rendered by shop.js from localStorage -->
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>No products match "<span id="emptyQuery"></span>"</p>
+        <button onclick="document.getElementById('searchInput').value=''; filterProducts();">Clear search</button>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">XK<span>APE</span></div>
+          <p>Kampala, Uganda — 2024<br/>Escape the Ordinary.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">New Arrivals</a></li>
+            <li><a href="services.html">Custom Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h5>Stay in the Loop</h5>
+          <p>Get early access to drops and exclusive deals.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com"/>
+            <button>Go</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 XKAPE. All rights reserved.</span>
+        <span>Designed by Amour</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
